@@ -1,9 +1,16 @@
 use laravel::prelude::*;
 
-use crate::http::handlers::welcome;
+use crate::http::handlers::{ingestion_job_error_reports, ingestion_job_progress, ingestion_jobs, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
+
+    route.get("/ingest", ingestion_jobs::index);
+    route.get("/ingest/create", ingestion_jobs::create);
+    route.post("/ingest", ingestion_jobs::store);
+    route.get("/ingest/{job}", ingestion_jobs::show);
+    route.get("/ingest/{job}/progress", ingestion_job_progress::show);
+    route.get("/ingest/{job}/error-report", ingestion_job_error_reports::show);
 
     route.fallback(async || laravel::abort(404));
 }

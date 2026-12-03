@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Phase 8 — Task 16, Task 17 & Task 18 (Web UI Dashboard & Control Plane — Full-Stack Complete):**
+  - Added forward-only migration `database/migrations/2026_12_03_000001_create_ingest_jobs_table.rs` and `IngestJob` model + `IngestJobPolicy` (`#[policy]`) + `IngestJobFactory` (`#[factory]`) in `src/models/ingest_job.rs`.
+  - Added resource-oriented upload/dashboard handlers in `src/http/handlers/ingestion_jobs.rs` (`index`, `create`, `store`, `show`) with `#[laravel::input]` + `UploadedFile` validation (`.csv`/`.xlsx`), SQL identifier guard, and Redis Stream `XADD` enqueueing.
+  - Added thin sub-resource handlers in `src/http/handlers/ingestion_job_progress.rs` (live Redis `HGETALL ingest:progress:{job_id}` JSON polling) and `src/http/handlers/ingestion_job_error_reports.rs` (authorized `File::download` for `errors_{job_id}.csv`), wired in `src/routes/web.rs`.
+  - Built Inertia v3 + React + TypeScript + Tailwind v4 dashboard pages: `resources/js/pages/Ingest/Index.tsx`, `Create.tsx`, and `Show.tsx` (upload form, live progress bar polling, and one-click error report download).
+  - Verified full-stack: **37/37 Rust tests passing**, `cargo clippy --all-targets -- -D warnings` & `cargo fmt --check` clean, `cargo run -- route:list` shows all 6 `/ingest` routes, `npm run types:check` (`tsc --noEmit`), `npm run check` (`vp check`), and `npm run build` (`vp build` in 3.11s) all clean.
 - **Phase 7 — Task 14 & Task 15 (Integration Tests, Criterion Benchmark & Production Dockerfile — Engine Complete):**
   - Added shared 100k-row CSV fixture builder in `tests/common/mod.rs`.
   - Added `tests/integration_csv_test.rs` verifying 100,000-row CSV ingestion (99,500 valid + 500 invalid rows + verified 501-line `errors_{job_id}.csv` + RSS budget check) plus an opt-in live PostgreSQL 100k-row test.

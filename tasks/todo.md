@@ -39,7 +39,7 @@
 - [x] **Checkpoint 7 (Engine Ready):** All engine tests, lints, formatting, and benchmarks verified; `CHANGELOG.md` updated
 
 ## Phase 8: Web UI Dashboard & Control Plane (Inertia + React + TypeScript)
-- [ ] **Task 16:** `ingestion_jobs` migration, model/factory/policy (`src/models/ingestion_job.rs`), and upload/submit resource handlers (`src/http/handlers/ingestion_jobs.rs`) *(Skills: `writing-laravel-rust-apps`, `database-and-models`, `validation-and-input`, `auth-and-authorization`, `testing-laravel-rust-apps`)*
-- [ ] **Task 17:** Live progress endpoint (`src/http/handlers/ingestion_job_progress.rs`) and error report download handler (`src/http/handlers/ingestion_job_error_reports.rs`) *(Skills: `writing-laravel-rust-apps`, `auth-and-authorization`, `testing-laravel-rust-apps`)*
-- [ ] **Task 18:** Inertia React Dashboard pages (`resources/js/pages/Ingest/Index.tsx`, `Create.tsx`, `Show.tsx`) for upload, live progress, and error report download *(Skills: `inertia-frontend`, `frontend-ui-engineering`, `modern-web-guidance`)*
-- [ ] **Checkpoint 8 (Full-Stack Complete):** Backend + frontend checks pass, end-to-end UI flow verified, `CHANGELOG.md` finalized
+- [x] **Task 16:** `ingest_jobs` migration, model/factory/policy (`src/models/ingest_job.rs`), and upload/submit resource handlers (`src/http/handlers/ingestion_jobs.rs`) *(Skills: `writing-laravel-rust-apps`, `database-and-models`, `validation-and-input`, `auth-and-authorization`, `testing-laravel-rust-apps`)*
+- [x] **Task 17:** Live progress endpoint (`src/http/handlers/ingestion_job_progress.rs`) and error report download handler (`src/http/handlers/ingestion_job_error_reports.rs`) *(Skills: `writing-laravel-rust-apps`, `auth-and-authorization`, `testing-laravel-rust-apps`)*
+- [x] **Task 18:** Inertia React Dashboard pages (`resources/js/pages/Ingest/Index.tsx`, `Create.tsx`, `Show.tsx`) for upload, live progress, and error report download *(Skills: `inertia-frontend`, `frontend-ui-engineering`, `modern-web-guidance`)*
+- [x] **Checkpoint 8 (Full-Stack Complete):** Backend + frontend checks pass, end-to-end UI flow verified, `CHANGELOG.md` finalized
