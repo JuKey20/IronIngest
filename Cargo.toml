@@ -35,7 +35,12 @@ tokio-util = { version = "0.7", features = ["io-util"] }
 tracing = "0.1"
 
 [dev-dependencies]
+criterion = "0.5"
 rust_xlsxwriter = "0.105"
+
+[[bench]]
+name = "parser_benchmark"
+harness = false
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
 [profile.dev]

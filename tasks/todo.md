@@ -34,9 +34,9 @@
 - [x] **Checkpoint 6:** Worker daemon boots, processes jobs, recovers crashed PEL jobs, shuts down cleanly, `CHANGELOG.md` updated
 
 ## Phase 7: Integration Tests, Benchmarks & Containerization
-- [ ] **Task 14:** Integration tests: 100k-row CSV pipeline + crash/`XAUTOCLAIM` recovery (`tests/integration_csv_test.rs`, `tests/integration_recovery_test.rs`) *(Skills: `testing-laravel-rust-apps`)*
-- [ ] **Task 15:** Criterion 1M-row CSV parser benchmark (`benches/parser_benchmark.rs`) & multi-stage `Dockerfile` *(Skills: `performance-optimization`, `ci-cd-and-automation`)*
-- [ ] **Checkpoint 7 (Engine Ready):** All engine tests, lints, formatting, and benchmarks verified; `CHANGELOG.md` updated
+- [x] **Task 14:** Integration tests: 100k-row CSV pipeline + crash/`XAUTOCLAIM` recovery (`tests/integration_csv_test.rs`, `tests/integration_recovery_test.rs`) *(Skills: `testing-laravel-rust-apps`)*
+- [x] **Task 15:** Criterion 1M-row CSV parser benchmark (`benches/parser_benchmark.rs`) & multi-stage `Dockerfile` *(Skills: `performance-optimization`, `ci-cd-and-automation`)*
+- [x] **Checkpoint 7 (Engine Ready):** All engine tests, lints, formatting, and benchmarks verified; `CHANGELOG.md` updated
 
 ## Phase 8: Web UI Dashboard & Control Plane (Inertia + React + TypeScript)
 - [ ] **Task 16:** `ingestion_jobs` migration, model/factory/policy (`src/models/ingestion_job.rs`), and upload/submit resource handlers (`src/http/handlers/ingestion_jobs.rs`) *(Skills: `writing-laravel-rust-apps`, `database-and-models`, `validation-and-input`, `auth-and-authorization`, `testing-laravel-rust-apps`)*

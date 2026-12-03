@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Phase 7 — Task 14 & Task 15 (Integration Tests, Criterion Benchmark & Production Dockerfile — Engine Complete):**
+  - Added shared 100k-row CSV fixture builder in `tests/common/mod.rs`.
+  - Added `tests/integration_csv_test.rs` verifying 100,000-row CSV ingestion (99,500 valid + 500 invalid rows + verified 501-line `errors_{job_id}.csv` + RSS budget check) plus an opt-in live PostgreSQL 100k-row test.
+  - Added `tests/integration_recovery_test.rs` covering crash/DLQ disposition and an opt-in live Redis `XAUTOCLAIM` stale PEL recovery test.
+  - Added `benches/parser_benchmark.rs` (`criterion 0.5`) benchmarking 1,000,000 CSV records at 5,000-row chunks and multi-stage non-root Distroless `Dockerfile` exposing `:9100` with `CMD ["ingest:work"]`.
+  - Verified **37/37 tests passing** (plus 2 live-service tests cleanly gated), benchmark compiles cleanly (`cargo test --benches --no-run`), `cargo clippy --all-targets -- -D warnings` & `cargo fmt --check` clean.
 - **Phase 6 — Task 12 & Task 13 (Redis Streams Daemon Worker & Crash Recovery):**
   - Added `RedisStreamConsumer`, `ConsumerConfig`, `ExponentialBackoff` (1s–30s cap), and `decide_disposition` in `src/services/ingest/consumer.rs` supporting `XGROUP CREATE MKSTREAM`, `XREADGROUP` (`COUNT` + `BLOCK`), `XAUTOCLAIM` stale PEL recovery, `XACK`, `enqueue_job` (`XADD`), and DLQ routing (`{stream}:dlq`).
   - Added `#[command("ingest:work")]` console daemon in `src/console/ingest_worker.rs` (registered in `src/console/mod.rs`) with `Semaphore`-bounded concurrency (`MAX_CONCURRENT_JOBS`), Prometheus metrics server boot, periodic `XAUTOCLAIM` sweep, and graceful `SIGINT`/`SIGTERM` draining.
