@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Phase 8 — Interactive Step-by-Step Upload Tutorial:**
+  - Added reusable `IngestGuide` component in `resources/js/components/IngestGuide.tsx` explaining all 5 steps (custom PostgreSQL target table with auto schema introspection, custom CSV/XLSX headers & data types, `column_mapping` JSON, INSERT/UPSERT & error threshold policies, and live worker monitoring), complete with a copyable sample `CREATE TABLE` SQL snippet, one-click client-side `sample_shipments.csv` download, and form preset auto-fill.
+  - Integrated `IngestGuide` into `resources/js/pages/Ingest/Create.tsx` (expanded by default with preset auto-fill button) and `resources/js/pages/Ingest/Index.tsx` (auto-expanded when no jobs exist).
 - **Phase 8 — Task 16, Task 17 & Task 18 (Web UI Dashboard & Control Plane — Full-Stack Complete):**
   - Added forward-only migration `database/migrations/2026_12_03_000001_create_ingest_jobs_table.rs` and `IngestJob` model + `IngestJobPolicy` (`#[policy]`) + `IngestJobFactory` (`#[factory]`) in `src/models/ingest_job.rs`.
   - Added resource-oriented upload/dashboard handlers in `src/http/handlers/ingestion_jobs.rs` (`index`, `create`, `store`, `show`) with `#[laravel::input]` + `UploadedFile` validation (`.csv`/`.xlsx`), SQL identifier guard, and Redis Stream `XADD` enqueueing.

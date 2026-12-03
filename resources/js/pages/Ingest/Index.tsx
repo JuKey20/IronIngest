@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { IngestGuide } from '../../components/IngestGuide';
 
 export interface IngestJobSummary {
     id: number;
@@ -62,8 +63,10 @@ export default function Index({ jobs }: IndexProps) {
                     </div>
                 </header>
 
-                <main className="mx-auto max-w-6xl px-6 py-8">
-                    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <main className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-8">
+                    <IngestGuide defaultOpen={jobs.length === 0} />
+
+                    <div className="flex flex-wrap items-center justify-between gap-4">
                         <div>
                             <h2 className="text-xl font-semibold">Recent Ingestion Jobs</h2>
                             <p className="text-sm text-zinc-500 dark:text-zinc-400">

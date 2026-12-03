@@ -1,5 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
+import { IngestGuide } from '../../components/IngestGuide';
 
 interface CreateProps {
     defaultChunkSize: number;
@@ -46,6 +47,23 @@ export default function Create({ defaultChunkSize, streamKey }: CreateProps) {
         file: null,
     });
 
+    function handleApplySample() {
+        form.setData((prev) => ({
+            ...prev,
+            organization_id: 'org_default',
+            target_table: 'logistics_shipment_logs',
+            file_format: 'CSV',
+            delimiter: ',',
+            sheet_name: '',
+            conflict_resolution: 'UPSERT',
+            conflict_columns: 'tracking_number',
+            column_mapping_json: DEFAULT_MAPPING,
+            batch_size: defaultChunkSize,
+            strict_mode: false,
+            max_error_threshold_percent: 25.0,
+        }));
+    }
+
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         form.post('/ingest', {
@@ -74,7 +92,9 @@ export default function Create({ defaultChunkSize, streamKey }: CreateProps) {
                     </div>
                 </header>
 
-                <main className="mx-auto max-w-4xl px-6 py-8">
+                <main className="mx-auto flex max-w-4xl flex-col gap-6 px-6 py-8">
+                    <IngestGuide onApplySample={handleApplySample} defaultOpen={true} />
+
                     <form
                         onSubmit={handleSubmit}
                         className="flex flex-col gap-6 rounded-xl border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900"
