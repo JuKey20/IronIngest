@@ -23,10 +23,10 @@
 - [x] **Checkpoint 4:** COPY & UPSERT sink tests pass, SQL injection guard verified, `CHANGELOG.md` updated
 
 ## Phase 5: Telemetry, Notifications & End-to-End Job Action (FR-06, NFR-6.2)
-- [ ] **Task 9:** Redis progress tracker (`HSET ingest:progress:{job_id}`), S3 error report uploader (SHA-256), and Webhook dispatcher with 3x retry (`src/services/ingest/notifier.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
-- [ ] **Task 10:** Structured JSON tracing (`job_id`, `organization_id` spans) & Prometheus metrics exporter `:9100/metrics` (`src/services/ingest/metrics.rs`) *(Skills: `writing-laravel-rust-apps`, `observability-and-instrumentation`)*
-- [ ] **Task 11:** End-to-end single-job orchestrator action (`src/actions/ingest/process_job.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
-- [ ] **Checkpoint 5:** End-to-end single-job pipeline tests pass, `cargo clippy` clean, `CHANGELOG.md` updated
+- [x] **Task 9:** Redis progress tracker (`HSET ingest:progress:{job_id}`), S3 error report uploader (SHA-256), and Webhook dispatcher with 3x retry (`src/services/ingest/notifier.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
+- [x] **Task 10:** Structured JSON tracing (`job_id`, `organization_id` spans) & Prometheus metrics exporter `:9100/metrics` (`src/services/ingest/metrics.rs`) *(Skills: `writing-laravel-rust-apps`, `observability-and-instrumentation`)*
+- [x] **Task 11:** End-to-end single-job orchestrator action (`src/actions/ingest/process_job.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
+- [x] **Checkpoint 5:** End-to-end single-job pipeline tests pass, `cargo clippy` clean, `CHANGELOG.md` updated
 
 ## Phase 6: Redis Streams Daemon Worker & Crash Recovery (FR-01)
 - [ ] **Task 12:** Redis Streams consumer (`XGROUP CREATE MKSTREAM`, `XREADGROUP`, `XAUTOCLAIM`, `XACK`, exponential backoff, DLQ) (`src/services/ingest/consumer.rs`) *(Skills: `writing-laravel-rust-apps`, `queues-and-workflows`, `testing-laravel-rust-apps`)*

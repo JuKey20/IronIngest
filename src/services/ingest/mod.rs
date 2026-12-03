@@ -2,6 +2,8 @@ use std::sync::Arc;
 
 pub mod csv_stream;
 pub mod error_collector;
+pub mod metrics;
+pub mod notifier;
 pub mod postgres_copy;
 pub mod postgres_upsert;
 pub mod sink;
@@ -11,6 +13,11 @@ pub mod xlsx_stream;
 
 pub use csv_stream::{parse_csv_chunks, spawn_csv_chunk_stream};
 pub use error_collector::{ErrorCollector, ErrorReportArtifact};
+pub use metrics::{
+    init_prometheus_recorder, record_batch_duration, record_job_completed, record_memory_allocated_bytes,
+    record_rows_processed, sample_process_rss_bytes, spawn_metrics_server,
+};
+pub use notifier::{ErrorReportUploader, ProgressTracker, WebhookDispatcher};
 pub use postgres_copy::{
     build_copy_sql, encode_binary_copy_header, encode_binary_copy_row, encode_binary_copy_trailer,
 };

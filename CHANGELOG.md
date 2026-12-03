@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Phase 5 — Task 9, Task 10 & Task 11 (Telemetry, Notifications & End-to-End Pipeline):**
+  - Added `ProgressTracker` (`HSET ingest:progress:{job_id}` with throttling + failure recording), `ErrorReportUploader` (S3/MinIO & local `errors_{job_id}.csv` upload with SHA-256 artifact), and `WebhookDispatcher` (`reqwest` rustls with up to 3x exponential-backoff retries and secret-free structured logs) in `src/services/ingest/notifier.rs`.
+  - Added Prometheus metrics instrumentation (`ironingest_jobs_total`, `ironingest_rows_processed_total`, `ironingest_batch_processing_duration_seconds`, `ironingest_memory_allocated_bytes` via `/proc/self/statm` RSS sampling) and lightweight `/metrics` HTTP server in `src/services/ingest/metrics.rs`.
+  - Added end-to-end single-job orchestrator action `actions::ingest::process_job` + `ChunkSink` trait in `src/actions/ingest/process_job.rs` tying together Steps A–G under `tracing::info_span!("ingest_job", job_id, organization_id)`.
+  - Added `tests/ingest_pipeline.rs` (4/4 passing covering 3x webhook retry, live `/metrics` scrape, full CSV pipeline with error report + webhook, and threshold abort); total 32/32 tests pass with `clippy --all-targets -D warnings` & `rustfmt` clean.
 - **Phase 4 — Task 7 & Task 8 (High-Throughput PostgreSQL Sink):**
   - Added SQL identifier allow-list guard (`validate_sql_identifier`, `quote_identifier`), PostgreSQL `information_schema.columns` auto-introspector (`introspect_table_schema`, `map_pg_udt_to_column_type`), SQLx error classifier, and `PostgresSink` orchestrator in `src/services/ingest/sink.rs`.
   - Added PostgreSQL Binary `COPY FROM STDIN (FORMAT BINARY)` streaming writer (`copy_chunk`, `build_copy_sql`, `PGCOPY` wire encoder) in `src/services/ingest/postgres_copy.rs` flushing in 256 KB slices inside per-chunk transactions.
