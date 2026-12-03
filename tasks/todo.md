@@ -8,10 +8,10 @@
 - [x] **Checkpoint 1:** `cargo check`, `cargo clippy --all-targets`, unit tests pass, `CHANGELOG.md` updated
 
 ## Phase 2: Streaming File Ingestion & Modular Parsers (FR-02, FR-03)
-- [ ] **Task 3:** Multi-source streaming storage reader (`file://`, `s3://`, `minio://`) with bounded 8 MB buffer (`src/services/ingest/storage.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
-- [ ] **Task 4:** Streaming CSV parser & chunk producer (`src/services/ingest/csv_stream.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
-- [ ] **Task 5:** Streaming XLSX parser via `calamine` (`src/services/ingest/xlsx_stream.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
-- [ ] **Checkpoint 2:** CSV & XLSX streaming unit tests pass, `cargo clippy` clean, `CHANGELOG.md` updated
+- [x] **Task 3:** Multi-source streaming storage reader (`file://`, `s3://`, `minio://`) with bounded 8 MB buffer (`src/services/ingest/storage.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
+- [x] **Task 4:** Streaming CSV parser & chunk producer (`src/services/ingest/csv_stream.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
+- [x] **Task 5:** Streaming XLSX parser via `calamine` (`src/services/ingest/xlsx_stream.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
+- [x] **Checkpoint 2:** CSV & XLSX streaming unit tests pass, `cargo clippy` clean, `CHANGELOG.md` updated
 
 ## Phase 3: Parallel Validation, Sanitization & Error Collector (FR-04)
 - [ ] **Task 6:** Rayon parallel batch validator, sanitizer, column mapper, strict/threshold policy, and CSV error collector (`src/services/ingest/validator.rs`, `error_collector.rs`) *(Skills: `writing-laravel-rust-apps`, `validation-and-input`, `security-and-hardening`, `testing-laravel-rust-apps`)*

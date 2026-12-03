@@ -10,13 +10,22 @@ publish = false
 name = "app"
 
 [dependencies]
+aws-config = "1"
+aws-sdk-s3 = "1"
+calamine = "0.39"
+csv = "1"
 laravel-rust = { version = "0.1", features = ["database-postgres", "redis", "sqs"] }
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+tempfile = "3"
 thiserror = "2"
-tokio = { version = "1", features = ["fs", "io-util", "macros"] }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "sync"] }
+tokio-util = { version = "0.7", features = ["io-util"] }
 tracing = "0.1"
+
+[dev-dependencies]
+rust_xlsxwriter = "0.105"
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
 [profile.dev]
