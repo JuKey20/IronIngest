@@ -18,9 +18,9 @@
 - [x] **Checkpoint 3:** Validator & error collector tests pass, `cargo clippy` clean, `CHANGELOG.md` updated
 
 ## Phase 4: High-Throughput PostgreSQL Sink (FR-05)
-- [ ] **Task 7:** SQL identifier allow-list guard, `information_schema` type introspection & Binary `COPY FROM STDIN` sink (`src/services/ingest/postgres_copy.rs`, `sink.rs`) *(Skills: `writing-laravel-rust-apps`, `database-and-models`, `security-and-hardening`)*
-- [ ] **Task 8:** Parameterized `UNNEST` bulk upsert sink & per-chunk row-level failure fallback (`src/services/ingest/postgres_upsert.rs`, `sink.rs`) *(Skills: `writing-laravel-rust-apps`, `database-and-models`, `testing-laravel-rust-apps`)*
-- [ ] **Checkpoint 4:** COPY & UPSERT sink tests pass, SQL injection guard verified, `CHANGELOG.md` updated
+- [x] **Task 7:** SQL identifier allow-list guard, `information_schema` type introspection & Binary `COPY FROM STDIN` sink (`src/services/ingest/postgres_copy.rs`, `sink.rs`) *(Skills: `writing-laravel-rust-apps`, `database-and-models`, `security-and-hardening`)*
+- [x] **Task 8:** Parameterized `UNNEST` bulk upsert sink & per-chunk row-level failure fallback (`src/services/ingest/postgres_upsert.rs`, `sink.rs`) *(Skills: `writing-laravel-rust-apps`, `database-and-models`, `testing-laravel-rust-apps`)*
+- [x] **Checkpoint 4:** COPY & UPSERT sink tests pass, SQL injection guard verified, `CHANGELOG.md` updated
 
 ## Phase 5: Telemetry, Notifications & End-to-End Job Action (FR-06, NFR-6.2)
 - [ ] **Task 9:** Redis progress tracker (`HSET ingest:progress:{job_id}`), S3 error report uploader (SHA-256), and Webhook dispatcher with 3x retry (`src/services/ingest/notifier.rs`) *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*

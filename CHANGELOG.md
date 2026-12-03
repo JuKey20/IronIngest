@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Phase 4 — Task 7 & Task 8 (High-Throughput PostgreSQL Sink):**
+  - Added SQL identifier allow-list guard (`validate_sql_identifier`, `quote_identifier`), PostgreSQL `information_schema.columns` auto-introspector (`introspect_table_schema`, `map_pg_udt_to_column_type`), SQLx error classifier, and `PostgresSink` orchestrator in `src/services/ingest/sink.rs`.
+  - Added PostgreSQL Binary `COPY FROM STDIN (FORMAT BINARY)` streaming writer (`copy_chunk`, `build_copy_sql`, `PGCOPY` wire encoder) in `src/services/ingest/postgres_copy.rs` flushing in 256 KB slices inside per-chunk transactions.
+  - Added parameterized bulk `UNNEST` Upsert / Skip writer (`upsert_chunk`, `build_unnest_upsert_sql`, `ON CONFLICT ... DO UPDATE SET` / `DO NOTHING`) and row-by-row chunk fallback isolator (`write_chunk_row_by_row`) in `src/services/ingest/postgres_upsert.rs` using `sqlx::AssertSqlSafe` after strict identifier validation.
+  - Added `tests/ingest_sink.rs` (5/5 passing); total 28/28 tests pass with `clippy --all-targets -D warnings` & `rustfmt` clean.
 - **Phase 3 — Task 6 (Rayon Parallel Validator & Streaming Error Collector):**
   - Added `ErrorCollector` and `ErrorReportArtifact` in `src/services/ingest/error_collector.rs` streaming invalid rows directly to a lazily-created temp CSV (`row_number,failed_field,raw_value,error_reason`) while computing a live SHA-256 digest with bounded memory.
   - Added `validate_chunk`, `validate_chunk_async`, `sanitize_field`, `check_error_threshold`, `ColumnSpec`, `ColumnType`, and `TypedValue` in `src/services/ingest/validator.rs` using `rayon` inside `spawn_blocking` for parallel validation of Integer, Float (rejecting `NaN`/`inf`), String, Boolean, Date (`YYYY-MM-DD`), and Datetime (ISO-8601), plus null-byte/whitespace sanitization, `strict_mode`, and `max_error_threshold_percent` enforcement.

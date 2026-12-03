@@ -12,6 +12,7 @@ name = "app"
 [dependencies]
 aws-config = "1"
 aws-sdk-s3 = "1"
+bytes = "1"
 calamine = "0.39"
 chrono = { version = "0.4", features = ["serde"] }
 csv = "1"
@@ -22,6 +23,7 @@ rayon = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
+sqlx = { version = "0.9", features = ["postgres", "runtime-tokio", "tls-rustls", "chrono", "uuid"] }
 tempfile = "3"
 thiserror = "2"
 tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "sync"] }

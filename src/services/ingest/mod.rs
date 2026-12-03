@@ -2,12 +2,23 @@ use std::sync::Arc;
 
 pub mod csv_stream;
 pub mod error_collector;
+pub mod postgres_copy;
+pub mod postgres_upsert;
+pub mod sink;
 pub mod storage;
 pub mod validator;
 pub mod xlsx_stream;
 
 pub use csv_stream::{parse_csv_chunks, spawn_csv_chunk_stream};
 pub use error_collector::{ErrorCollector, ErrorReportArtifact};
+pub use postgres_copy::{
+    build_copy_sql, encode_binary_copy_header, encode_binary_copy_row, encode_binary_copy_trailer,
+};
+pub use postgres_upsert::{build_single_row_sql, build_unnest_upsert_sql};
+pub use sink::{
+    PostgresSink, SinkWriteResult, introspect_table_schema, map_pg_udt_to_column_type, quote_identifier,
+    validate_sql_identifier,
+};
 pub use storage::{ByteStreamReader, SeekableInput, StorageFetcher, parse_storage_uri};
 pub use validator::{
     ColumnSpec, ColumnType, TypedValue, ValidatedChunk, ValidatedRow, check_error_threshold, sanitize_field,
