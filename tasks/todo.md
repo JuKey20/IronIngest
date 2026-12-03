@@ -14,8 +14,8 @@
 - [x] **Checkpoint 2:** CSV & XLSX streaming unit tests pass, `cargo clippy` clean, `CHANGELOG.md` updated
 
 ## Phase 3: Parallel Validation, Sanitization & Error Collector (FR-04)
-- [ ] **Task 6:** Rayon parallel batch validator, sanitizer, column mapper, strict/threshold policy, and CSV error collector (`src/services/ingest/validator.rs`, `error_collector.rs`) *(Skills: `writing-laravel-rust-apps`, `validation-and-input`, `security-and-hardening`, `testing-laravel-rust-apps`)*
-- [ ] **Checkpoint 3:** Validator & error collector tests pass, `cargo clippy` clean, `CHANGELOG.md` updated
+- [x] **Task 6:** Rayon parallel batch validator, sanitizer, column mapper, strict/threshold policy, and CSV error collector (`src/services/ingest/validator.rs`, `error_collector.rs`) *(Skills: `writing-laravel-rust-apps`, `validation-and-input`, `security-and-hardening`, `testing-laravel-rust-apps`)*
+- [x] **Checkpoint 3:** Validator & error collector tests pass, `cargo clippy` clean, `CHANGELOG.md` updated
 
 ## Phase 4: High-Throughput PostgreSQL Sink (FR-05)
 - [ ] **Task 7:** SQL identifier allow-list guard, `information_schema` type introspection & Binary `COPY FROM STDIN` sink (`src/services/ingest/postgres_copy.rs`, `sink.rs`) *(Skills: `writing-laravel-rust-apps`, `database-and-models`, `security-and-hardening`)*
