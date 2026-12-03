@@ -1,5 +1,6 @@
 use std::sync::Arc;
 
+pub mod consumer;
 pub mod csv_stream;
 pub mod error_collector;
 pub mod metrics;
@@ -11,6 +12,9 @@ pub mod storage;
 pub mod validator;
 pub mod xlsx_stream;
 
+pub use consumer::{
+    ConsumerConfig, ExponentialBackoff, MessageDisposition, RedisStreamConsumer, StreamMessage, decide_disposition,
+};
 pub use csv_stream::{parse_csv_chunks, spawn_csv_chunk_stream};
 pub use error_collector::{ErrorCollector, ErrorReportArtifact};
 pub use metrics::{

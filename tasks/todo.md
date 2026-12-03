@@ -29,9 +29,9 @@
 - [x] **Checkpoint 5:** End-to-end single-job pipeline tests pass, `cargo clippy` clean, `CHANGELOG.md` updated
 
 ## Phase 6: Redis Streams Daemon Worker & Crash Recovery (FR-01)
-- [ ] **Task 12:** Redis Streams consumer (`XGROUP CREATE MKSTREAM`, `XREADGROUP`, `XAUTOCLAIM`, `XACK`, exponential backoff, DLQ) (`src/services/ingest/consumer.rs`) *(Skills: `writing-laravel-rust-apps`, `queues-and-workflows`, `testing-laravel-rust-apps`)*
-- [ ] **Task 13:** `ingest:work` console daemon command with `MAX_CONCURRENT_JOBS` concurrency & `SIGINT`/`SIGTERM` graceful shutdown (`src/console/ingest_worker.rs`) *(Skills: `writing-laravel-rust-apps`, `queues-and-workflows`)*
-- [ ] **Checkpoint 6:** Worker daemon boots, processes jobs, recovers crashed PEL jobs, shuts down cleanly, `CHANGELOG.md` updated
+- [x] **Task 12:** Redis Streams consumer (`XGROUP CREATE MKSTREAM`, `XREADGROUP`, `XAUTOCLAIM`, `XACK`, exponential backoff, DLQ) (`src/services/ingest/consumer.rs`) *(Skills: `writing-laravel-rust-apps`, `queues-and-workflows`, `testing-laravel-rust-apps`)*
+- [x] **Task 13:** `ingest:work` console daemon command with `MAX_CONCURRENT_JOBS` concurrency & `SIGINT`/`SIGTERM` graceful shutdown (`src/console/ingest_worker.rs`) *(Skills: `writing-laravel-rust-apps`, `queues-and-workflows`)*
+- [x] **Checkpoint 6:** Worker daemon boots, processes jobs, recovers crashed PEL jobs, shuts down cleanly, `CHANGELOG.md` updated
 
 ## Phase 7: Integration Tests, Benchmarks & Containerization
 - [ ] **Task 14:** Integration tests: 100k-row CSV pipeline + crash/`XAUTOCLAIM` recovery (`tests/integration_csv_test.rs`, `tests/integration_recovery_test.rs`) *(Skills: `testing-laravel-rust-apps`)*

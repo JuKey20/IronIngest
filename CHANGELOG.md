@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Phase 6 — Task 12 & Task 13 (Redis Streams Daemon Worker & Crash Recovery):**
+  - Added `RedisStreamConsumer`, `ConsumerConfig`, `ExponentialBackoff` (1s–30s cap), and `decide_disposition` in `src/services/ingest/consumer.rs` supporting `XGROUP CREATE MKSTREAM`, `XREADGROUP` (`COUNT` + `BLOCK`), `XAUTOCLAIM` stale PEL recovery, `XACK`, `enqueue_job` (`XADD`), and DLQ routing (`{stream}:dlq`).
+  - Added `#[command("ingest:work")]` console daemon in `src/console/ingest_worker.rs` (registered in `src/console/mod.rs`) with `Semaphore`-bounded concurrency (`MAX_CONCURRENT_JOBS`), Prometheus metrics server boot, periodic `XAUTOCLAIM` sweep, and graceful `SIGINT`/`SIGTERM` draining.
+  - Added `tests/ingest_consumer.rs` (3/3 passing) and verified `cargo run -- list` discovers `ingest:work`; total 35/35 tests pass with `clippy --all-targets -D warnings` & `rustfmt` clean.
 - **Phase 5 — Task 9, Task 10 & Task 11 (Telemetry, Notifications & End-to-End Pipeline):**
   - Added `ProgressTracker` (`HSET ingest:progress:{job_id}` with throttling + failure recording), `ErrorReportUploader` (S3/MinIO & local `errors_{job_id}.csv` upload with SHA-256 artifact), and `WebhookDispatcher` (`reqwest` rustls with up to 3x exponential-backoff retries and secret-free structured logs) in `src/services/ingest/notifier.rs`.
   - Added Prometheus metrics instrumentation (`ironingest_jobs_total`, `ironingest_rows_processed_total`, `ironingest_batch_processing_duration_seconds`, `ironingest_memory_allocated_bytes` via `/proc/self/statm` RSS sampling) and lightweight `/metrics` HTTP server in `src/services/ingest/metrics.rs`.

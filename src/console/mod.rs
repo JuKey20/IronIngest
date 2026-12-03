@@ -1,3 +1,4 @@
+mod ingest_worker;
 mod inspire;
 
 use laravel::schedule::{self, Schedule};
