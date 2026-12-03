@@ -174,13 +174,14 @@ async fn handle_stream_message(
     let progress = ProgressTracker::from_redis_url(redis_url).unwrap_or_else(|_| ProgressTracker::noop());
     let mut deps = JobDependencies {
         storage: StorageFetcher::from_config(config),
-        sink: PostgresSink::new(pool),
+        sink: PostgresSink::new(pool.clone()),
         progress,
         uploader: ErrorReportUploader::from_config(config),
         webhook: WebhookDispatcher::new(),
     };
 
     let outcome = process_job(&job, received_at, &mut deps).await;
+    sync_job_record(&pool, &job.job_id, &outcome).await;
 
     match decide_disposition(&outcome) {
         MessageDisposition::Ack => {
@@ -202,6 +203,60 @@ async fn handle_stream_message(
                 warn!(event = "dlq_write_failed", message_id = %message.id, error = %err, "failed routing job to DLQ");
             }
         }
+    }
+}
+
+async fn sync_job_record(
+    pool: &sqlx::PgPool,
+    job_id: &str,
+    outcome: &crate::support::ingest::Result<crate::support::ingest::WebhookPayload>,
+) {
+    match outcome {
+        Ok(payload) => {
+            let status = match payload.status {
+                crate::support::ingest::JobStatus::Completed => "COMPLETED",
+                crate::support::ingest::JobStatus::CompletedWithWarnings => "COMPLETED_WITH_WARNINGS",
+                crate::support::ingest::JobStatus::Failed => "FAILED",
+                crate::support::ingest::JobStatus::FailedThresholdExceeded => "FAILED_THRESHOLD_EXCEEDED",
+            };
+            if let Err(err) = sqlx::query(
+                "UPDATE ingest_jobs \
+                 SET status = $1, total_rows_read = $2, valid_rows_inserted = $3, invalid_rows_skipped = $4, \
+                     error_report_path = $5, checksum_sha256 = $6, error_message = NULL, updated_at = NOW() \
+                 WHERE job_id = $7",
+            )
+            .bind(status)
+            .bind(payload.metrics.total_rows_read as i64)
+            .bind(payload.metrics.valid_rows_inserted as i64)
+            .bind(payload.metrics.invalid_rows_skipped as i64)
+            .bind(payload.artifacts.error_report_url.as_deref())
+            .bind(payload.artifacts.checksum_sha256.as_deref())
+            .bind(job_id)
+            .execute(pool)
+            .await
+            {
+                warn!(event = "sync_job_record_failed", job_id = %job_id, error = %err, "failed updating ingest_jobs row");
+            }
+        }
+        Err(err) if !err.is_transient() => {
+            let status = if matches!(err, crate::support::ingest::IngestError::ThresholdExceeded { .. }) {
+                "FAILED_THRESHOLD_EXCEEDED"
+            } else {
+                "FAILED"
+            };
+            if let Err(db_err) = sqlx::query(
+                "UPDATE ingest_jobs SET status = $1, error_message = $2, updated_at = NOW() WHERE job_id = $3",
+            )
+            .bind(status)
+            .bind(err.to_string())
+            .bind(job_id)
+            .execute(pool)
+            .await
+            {
+                warn!(event = "sync_job_record_failed", job_id = %job_id, error = %db_err, "failed updating failed ingest_jobs row");
+            }
+        }
+        Err(_) => {}
     }
 }
 

@@ -93,6 +93,45 @@ impl ProgressTracker {
         Ok(())
     }
 
+    pub async fn record_completion(
+        &self,
+        job_id: &str,
+        status: &str,
+        total_rows: u64,
+        valid_rows: u64,
+        invalid_rows: u64,
+        error_report_url: Option<&str>,
+    ) -> Result<()> {
+        let Some(client) = &self.redis_client else {
+            return Ok(());
+        };
+
+        let mut conn = client
+            .get_multiplexed_async_connection()
+            .await
+            .map_err(|err| IngestError::TransientRedis(err.to_string()))?;
+
+        let key = Self::progress_key(job_id);
+        let has_report = if error_report_url.is_some() { "true" } else { "false" };
+        let _: () = conn
+            .hset_multiple(
+                &key,
+                &[
+                    ("status", status.to_owned()),
+                    ("current_row", total_rows.to_string()),
+                    ("total_rows", total_rows.to_string()),
+                    ("percentage", "100.00".to_owned()),
+                    ("valid_rows_inserted", valid_rows.to_string()),
+                    ("invalid_rows_skipped", invalid_rows.to_string()),
+                    ("error_report_available", has_report.to_owned()),
+                ],
+            )
+            .await
+            .map_err(|err| IngestError::TransientRedis(err.to_string()))?;
+
+        Ok(())
+    }
+
     pub async fn record_failure(&self, job_id: &str, status: &str, reason: &str) -> Result<()> {
         let Some(client) = &self.redis_client else {
             return Ok(());

@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- **Live Progress Completion & DB Sync (`notifier.rs`, `process_job.rs`, `ingestion_job_progress.rs`, `ingest_worker.rs`):** Added `ProgressTracker::record_completion` so completed jobs write terminal status (`COMPLETED` / `COMPLETED_WITH_WARNINGS`), valid/skipped row counts, and `error_report_available` to Redis `ingest:progress:{job_id}` (stopping frontend polling immediately on completion), and added `sync_job_record` in `ingest:work` to persist final status, metrics, `error_report_path`, and `checksum_sha256` back to PostgreSQL `ingest_jobs`.
 - **Route Model Binding (`src/routes/web.rs`):** Renamed route parameters from `{job}` to `{ingest_job}` on `/ingest/{ingest_job}`, `/ingest/{ingest_job}/progress`, and `/ingest/{ingest_job}/error-report` to match Laravel for Rust's automatic snake_case binding for `IngestJob`.
 
 ### Added

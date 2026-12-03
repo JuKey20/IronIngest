@@ -99,6 +99,22 @@ async fn run_job<S: ChunkSink>(
             } else {
                 JobStatus::Completed
             };
+            let status_label = match status {
+                JobStatus::CompletedWithWarnings => "COMPLETED_WITH_WARNINGS",
+                _ => "COMPLETED",
+            };
+
+            let _ = deps
+                .progress
+                .record_completion(
+                    &job.job_id,
+                    status_label,
+                    stats.total_rows_read,
+                    stats.valid_rows_inserted,
+                    stats.invalid_rows_skipped,
+                    artifacts.error_report_url.as_deref(),
+                )
+                .await;
 
             let payload = build_webhook_payload(job, status, received_at, started_at, timer, stats, artifacts);
 

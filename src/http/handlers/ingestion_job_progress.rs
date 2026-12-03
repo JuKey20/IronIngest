@@ -77,6 +77,21 @@ pub async fn fetch_live_progress(job: &IngestJob) -> LiveProgressResponse {
     if let Some(status) = fields.get("status") {
         response.status = status.clone();
     }
+    if let Some(valid) = fields
+        .get("valid_rows_inserted")
+        .and_then(|val| val.parse::<i64>().ok())
+    {
+        response.valid_rows_inserted = valid;
+    }
+    if let Some(invalid) = fields
+        .get("invalid_rows_skipped")
+        .and_then(|val| val.parse::<i64>().ok())
+    {
+        response.invalid_rows_skipped = invalid;
+    }
+    if let Some(available) = fields.get("error_report_available") {
+        response.error_report_available = available == "true";
+    }
     if let Some(reason) = fields.get("error_reason") {
         response.error_message = Some(reason.clone());
     }
