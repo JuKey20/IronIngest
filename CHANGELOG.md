@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **Route Model Binding (`src/routes/web.rs`):** Renamed route parameters from `{job}` to `{ingest_job}` on `/ingest/{ingest_job}`, `/ingest/{ingest_job}/progress`, and `/ingest/{ingest_job}/error-report` to match Laravel for Rust's automatic snake_case binding for `IngestJob`.
+
 ### Added
 - **Phase 8 — Interactive Step-by-Step Upload Tutorial:**
   - Added reusable `IngestGuide` component in `resources/js/components/IngestGuide.tsx` explaining all 5 steps (custom PostgreSQL target table with auto schema introspection, custom CSV/XLSX headers & data types, `column_mapping` JSON, INSERT/UPSERT & error threshold policies, and live worker monitoring), complete with a copyable sample `CREATE TABLE` SQL snippet, one-click client-side `sample_shipments.csv` download, and form preset auto-fill.
