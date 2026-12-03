@@ -1,10 +1,27 @@
-import { Head, Link, useForm } from '@inertiajs/react';
-import type { FormEvent } from 'react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
+import { type FormEvent, useState } from 'react';
 import { IngestGuide } from '../../components/IngestGuide';
+
+export interface IngestTemplateItem {
+    id: number;
+    name: string;
+    organization_id: string;
+    target_table: string;
+    file_format: string;
+    delimiter: string;
+    sheet_name: string | null;
+    conflict_resolution: string;
+    conflict_columns: string | null;
+    column_mapping_json: string;
+    batch_size: number;
+    strict_mode: boolean;
+    max_error_threshold_percent: number;
+}
 
 interface CreateProps {
     defaultChunkSize: number;
     streamKey: string;
+    templates: IngestTemplateItem[];
 }
 
 const DEFAULT_MAPPING = JSON.stringify(
@@ -18,7 +35,12 @@ const DEFAULT_MAPPING = JSON.stringify(
     2,
 );
 
-export default function Create({ defaultChunkSize, streamKey }: CreateProps) {
+export default function Create({ defaultChunkSize, streamKey, templates }: CreateProps) {
+    const [selectedTemplateId, setSelectedTemplateId] = useState<string>('');
+    const [templateName, setTemplateName] = useState<string>('');
+    const [savingTemplate, setSavingTemplate] = useState<boolean>(false);
+    const [templateNotice, setTemplateNotice] = useState<string | null>(null);
+
     const form = useForm<{
         organization_id: string;
         target_table: string;
@@ -47,7 +69,85 @@ export default function Create({ defaultChunkSize, streamKey }: CreateProps) {
         file: null,
     });
 
+    function handleSelectTemplate(idValue: string) {
+        setSelectedTemplateId(idValue);
+        setTemplateNotice(null);
+
+        const found = templates.find((tpl) => String(tpl.id) === idValue);
+        if (!found) {
+            return;
+        }
+
+        form.setData((prev) => ({
+            ...prev,
+            organization_id: found.organization_id,
+            target_table: found.target_table,
+            file_format: found.file_format,
+            delimiter: found.delimiter,
+            sheet_name: found.sheet_name ?? '',
+            conflict_resolution: found.conflict_resolution,
+            conflict_columns: found.conflict_columns ?? '',
+            column_mapping_json: found.column_mapping_json,
+            batch_size: found.batch_size,
+            strict_mode: found.strict_mode,
+            max_error_threshold_percent: found.max_error_threshold_percent,
+        }));
+        setTemplateNotice(`Template "${found.name}" diterapkan.`);
+    }
+
+    function handleSaveTemplate() {
+        const name = templateName.trim() || `${form.data.target_table} (${form.data.file_format})`;
+        setSavingTemplate(true);
+        setTemplateNotice(null);
+
+        router.post(
+            '/ingest/templates',
+            {
+                name,
+                organization_id: form.data.organization_id,
+                target_table: form.data.target_table,
+                file_format: form.data.file_format,
+                delimiter: form.data.delimiter,
+                sheet_name: form.data.sheet_name || null,
+                conflict_resolution: form.data.conflict_resolution,
+                conflict_columns: form.data.conflict_columns || null,
+                column_mapping_json: form.data.column_mapping_json,
+                batch_size: form.data.batch_size,
+                strict_mode: form.data.strict_mode,
+                max_error_threshold_percent: form.data.max_error_threshold_percent,
+            },
+            {
+                preserveScroll: true,
+                preserveState: true,
+                onSuccess: () => {
+                    setTemplateName('');
+                    setTemplateNotice(`Template "${name}" berhasil disimpan!`);
+                },
+                onError: () => {
+                    setTemplateNotice('Gagal menyimpan template. Pastikan target table & JSON mapping valid.');
+                },
+                onFinish: () => setSavingTemplate(false),
+            },
+        );
+    }
+
+    function handleDeleteTemplate() {
+        if (!selectedTemplateId) {
+            return;
+        }
+        const found = templates.find((tpl) => String(tpl.id) === selectedTemplateId);
+        router.delete(`/ingest/templates/${selectedTemplateId}`, {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => {
+                setSelectedTemplateId('');
+                setTemplateNotice(found ? `Template "${found.name}" dihapus.` : 'Template dihapus.');
+            },
+        });
+    }
+
     function handleApplySample() {
+        setSelectedTemplateId('');
         form.setData((prev) => ({
             ...prev,
             organization_id: 'org_default',
@@ -93,7 +193,78 @@ export default function Create({ defaultChunkSize, streamKey }: CreateProps) {
                 </header>
 
                 <main className="mx-auto flex max-w-4xl flex-col gap-6 px-6 py-8">
-                    <IngestGuide onApplySample={handleApplySample} defaultOpen={true} />
+                    <IngestGuide onApplySample={handleApplySample} defaultOpen={templates.length === 0} />
+
+                    <section className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 className="text-sm font-semibold">Saved Templates</h2>
+                                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                                    Pilih template tabel yang sudah pernah disimpan, atau simpan konfigurasi form di
+                                    bawah agar tidak perlu isi manual lagi.
+                                </p>
+                            </div>
+                            <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                                {templates.length} tersimpan
+                            </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                            <div className="flex items-center gap-2">
+                                <select
+                                    aria-label="Pilih Saved Template"
+                                    value={selectedTemplateId}
+                                    onChange={(e) => handleSelectTemplate(e.target.value)}
+                                    className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+                                >
+                                    <option value="">
+                                        {templates.length === 0
+                                            ? '-- Belum ada template tersimpan --'
+                                            : '-- Pilih template tabel... --'}
+                                    </option>
+                                    {templates.map((tpl) => (
+                                        <option key={tpl.id} value={String(tpl.id)}>
+                                            {tpl.name} ({tpl.target_table} · {tpl.file_format})
+                                        </option>
+                                    ))}
+                                </select>
+                                {selectedTemplateId && (
+                                    <button
+                                        type="button"
+                                        onClick={handleDeleteTemplate}
+                                        title="Hapus template terpilih"
+                                        className="shrink-0 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-500/20 dark:text-rose-400"
+                                    >
+                                        Hapus
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                                <input
+                                    type="text"
+                                    placeholder={`Nama template (default: ${form.data.target_table})`}
+                                    value={templateName}
+                                    onChange={(e) => setTemplateName(e.target.value)}
+                                    className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+                                />
+                                <button
+                                    type="button"
+                                    disabled={savingTemplate}
+                                    onClick={handleSaveTemplate}
+                                    className="shrink-0 rounded-lg border border-zinc-300 bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-zinc-800 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                                >
+                                    {savingTemplate ? 'Menyimpan...' : 'Save Template'}
+                                </button>
+                            </div>
+                        </div>
+
+                        {templateNotice && (
+                            <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                                {templateNotice}
+                            </p>
+                        )}
+                    </section>
 
                     <form
                         onSubmit={handleSubmit}

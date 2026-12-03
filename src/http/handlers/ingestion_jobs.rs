@@ -9,7 +9,7 @@ use laravel::prelude::*;
 use tracing::warn;
 
 use crate::config::ingest::Ingest;
-use crate::models::{IngestJob, IngestJobPolicy, User};
+use crate::models::{IngestJob, IngestJobPolicy, IngestTemplate, User};
 use crate::services::ingest::{ConsumerConfig, RedisStreamConsumer, validate_sql_identifier};
 use crate::support::ingest::{
     ConflictResolution, ExecutionPolicy, FileFormat, FileSpec, IngestionJob, JobDestination, JobSource, StorageType,
@@ -72,14 +72,31 @@ pub async fn index(auth: Auth<User>) -> laravel::Result<Page> {
     Ok(inertia::render("Ingest/Index", props! { jobs }))
 }
 
-pub async fn create(config: Section<Ingest>) -> Page {
-    inertia::render(
+pub async fn create(auth: Auth<User>, config: Section<Ingest>) -> laravel::Result<Page> {
+    let templates = match auth.user().await? {
+        Some(user) => {
+            IngestTemplate::query()
+                .filter(IngestTemplate::user_id.eq(user.id))
+                .order_by(IngestTemplate::id.desc())
+                .get()
+                .await?
+        }
+        None => {
+            IngestTemplate::query()
+                .order_by(IngestTemplate::id.desc())
+                .get()
+                .await?
+        }
+    };
+
+    Ok(inertia::render(
         "Ingest/Create",
         props! {
             defaultChunkSize => config.default_chunk_size,
             streamKey => &config.redis_stream_key,
+            templates,
         },
-    )
+    ))
 }
 
 pub async fn store(

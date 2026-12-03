@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Route Model Binding (`src/routes/web.rs`):** Renamed route parameters from `{job}` to `{ingest_job}` on `/ingest/{ingest_job}`, `/ingest/{ingest_job}/progress`, and `/ingest/{ingest_job}/error-report` to match Laravel for Rust's automatic snake_case binding for `IngestJob`.
 
 ### Added
+- **Phase 8 — Saved Ingestion Templates:**
+  - Added forward-only migration `database/migrations/2026_12_03_000002_create_ingest_templates_table.rs` and `IngestTemplate` model + `IngestTemplatePolicy` + `IngestTemplateFactory` in `src/models/ingest_template.rs`.
+  - Added `src/http/handlers/ingest_templates.rs` (`store`, `destroy`) and wired `POST /ingest/templates` & `DELETE /ingest/templates/{ingest_template}` in `src/routes/web.rs`.
+  - Updated `ingestion_jobs::create` and `resources/js/pages/Ingest/Create.tsx` with a **Saved Templates** bar allowing one-click loading, saving, and deleting reusable table/mapping configurations without manual re-entry.
 - **Phase 8 — Interactive Step-by-Step Upload Tutorial:**
   - Added reusable `IngestGuide` component in `resources/js/components/IngestGuide.tsx` explaining all 5 steps (custom PostgreSQL target table with auto schema introspection, custom CSV/XLSX headers & data types, `column_mapping` JSON, INSERT/UPSERT & error threshold policies, and live worker monitoring), complete with a copyable sample `CREATE TABLE` SQL snippet, one-click client-side `sample_shipments.csv` download, and form preset auto-fill.
   - Integrated `IngestGuide` into `resources/js/pages/Ingest/Create.tsx` (expanded by default with preset auto-fill button) and `resources/js/pages/Ingest/Index.tsx` (auto-expanded when no jobs exist).
